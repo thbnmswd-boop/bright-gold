@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>تسجيل جديد - برايت جولد</title>
+  <meta name="description" content="أنشئ حساب جديد في برايت جولد لتسوق الذهب والمجوهرات الفاخرة.">
+  <meta name="keywords" content="تسجيل جديد, برايت جولد, حساب جديد, ذهب, مجوهرات">
+  <meta name="author" content="Bright Gold Team">
+
+  <meta property="og:title" content="تسجيل جديد - برايت جولد">
+  <meta property="og:description" content="قم بإنشاء حساب جديد في برايت جولد للتسوق بسهولة.">
+  <meta property="og:image" content="images/شعار المحل .jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <header>
+    <h1>تسجيل جديد</h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html">المنتجات</a>
+      <a href="about.html">من نحن</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="cart.html">🛒 السلة</a>
+      <a href="login.html">تسجيل دخول</a> | 
+      <a href="register.html">تسجيل جديد</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="auth-form" action="welcome.html" method="get">
+      <h2>إنشاء حساب</h2>
+      <input type="text" id="reg-username" placeholder="اسم المستخدم" required>
+      <input type="email" id="reg-email" placeholder="الإيميل" required>
+      <input type="password" id="reg-password" placeholder="كلمة المرور" required>
+      <button type="submit">تسجيل</button>
+    </form>
+    <p class="auth-link">عندك حساب؟ <a href="login.html">تسجيل دخول</a></p>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">تسجيل جديد</h5>
+        </div>
+        <div class="modal-body">
+          تم إنشاء الحساب بنجاح 🎉
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 برايت جولد</p>
+  </footer>
+
+  <script>
+  $("form").submit(function(e){
+    e.preventDefault();
+    let user = $("#reg-username").val().trim();
+    let email = $("#reg-email").val().trim();
+    let pass = $("#reg-password").val().trim();
+    if(user.length < 3){
+      alert("اسم المستخدم يجب أن يكون 3 أحرف على الأقل");
+      return;
+    }
+    if(!email.includes("@")){
+      alert("الرجاء إدخال إيميل صحيح");
+      return;
+    }
+    if(pass.length < 6){
+      alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
+      return;
+    }
+    $("#registerModal").modal("show");
+  });
+  </script>
+</body>
+</html>
